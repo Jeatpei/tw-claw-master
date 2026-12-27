@@ -1,0 +1,17 @@
+{
+  "name": "台灣夜市夾娃娃機神手：甩爪×保夾×娃娃展示牆",
+  "short_name": "夜市夾娃娃神手",
+  "description": "免花錢體驗正港台灣夾娃娃機！真實擺盪甩爪、二段頓點收爪、4 台特色機台、保夾必中機制與專屬房間娃娃展示牆。",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#120f24",
+  "theme_color": "#ff4f8b",
+  "icons": [
+    {
+      "src": "./assets/icon.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}

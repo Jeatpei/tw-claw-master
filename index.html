@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#ff4f8b" />
+  <title>台灣夜市夾娃娃機神手：甩爪×保夾×娃娃展示牆</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./assets/icon.jpg" />
+  <link rel="apple-touch-icon" href="./assets/icon.jpg" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top HUD Stack (prevents mobile overlap) -->
+    <header class="hud-stack">
+      <div class="hud-top">
+        <div class="brand">
+          <img src="./assets/icon.jpg" alt="夜市夾娃娃神手" class="brand-icon" />
+          <div class="brand-text">
+            <h1>台灣夜市夾娃娃神手</h1>
+            <p class="subtitle">真實甩爪 × 二段頓點 × 保夾必出</p>
+          </div>
+        </div>
+        <div class="hud-stats">
+          <div class="stat-pill coin-pill" title="剩餘代幣">
+            <span class="stat-label">🪙 代幣</span>
+            <strong id="coin-count">NT$300</strong>
+          </div>
+          <div class="stat-pill trophy-pill" title="已收集圖鑑">
+            <span class="stat-label">🧸 圖鑑</span>
+            <strong id="dex-count">0 / 24</strong>
+          </div>
+          <button id="btn-free-coins" class="hud-btn accent-btn" type="button" title="免費換代幣">+NT$200</button>
+          <button id="btn-sandbox" class="hud-btn" type="button" title="開啟 100% 必中練功模式">⚡ 必中</button>
+          <button id="btn-mute" class="hud-btn icon-only" type="button" aria-label="音效開關">🔊</button>
+        </div>
+      </div>
+
+      <!-- Machine Selector Bar -->
+      <nav class="machine-tabs" id="machine-tabs" aria-label="機台切換"></nav>
+    </header>
+
+    <!-- Main 2-Column Arcade + Visible Display Wall Workspace -->
+    <main class="arcade-grid">
+      <!-- Left Column: Claw Machine Cabinet & Controls -->
+      <section class="cabinet-panel">
+        <!-- Guarantee & Status Strip -->
+        <div class="guarantee-strip">
+          <div class="guarantee-meta">
+            <span id="machine-title-badge" class="machine-pill">萌萌絨毛巨無霸台</span>
+            <span id="guarantee-text" class="guarantee-label">保夾進度：NT$0 / NT$100</span>
+          </div>
+          <div class="guarantee-bar-track">
+            <div id="guarantee-bar-fill" class="guarantee-bar-fill" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Canvas Stage -->
+        <div class="canvas-wrap">
+          <canvas id="claw-canvas" width="480" height="540" aria-label="台灣夜市夾娃娃機畫面"></canvas>
+          <div id="phase-banner" class="phase-banner">按下「🪙 投幣開夾」開始玩！</div>
+        </div>
+
+        <!-- Tactile Arcade Control Console -->
+        <div class="control-deck">
+          <div class="dpad-group">
+            <button id="btn-left" class="arcade-btn move-btn" type="button" aria-label="向左移動">
+              <span>◀</span><small>左甩</small>
+            </button>
+            <button id="btn-right" class="arcade-btn move-btn" type="button" aria-label="向右移動">
+              <span>▶</span><small>右甩</small>
+            </button>
+          </div>
+
+          <button id="btn-main-action" class="arcade-btn main-action-btn" type="button">
+            <span id="main-action-label">🪙 投幣開夾</span>
+            <small id="main-action-sub">NT$10 / 夾（空白鍵）</small>
+          </button>
+
+          <div class="utility-group">
+            <button id="btn-restock" class="arcade-btn util-btn" type="button" title="叫台主免費補貨擺槍位">
+              <span>🔄</span><small>補貨槍位</small>
+            </button>
+            <button id="btn-open-wall" class="arcade-btn util-btn wall-mobile-btn" type="button" title="展開完整娃娃展示牆">
+              <span>🏠</span><small>展示牆</small>
+            </button>
+          </div>
+        </div>
+
+        <p id="tip-bar" class="tip-bar">💡 甩爪神技：快速交替按「← / →」讓爪子擺盪超過 15°，趁向左甩動時按下爪！</p>
+      </section>
+
+      <!-- Right Column: Always-Visible Illuminated Room Plushie Display Wall! -->
+      <aside class="shelf-panel" aria-label="我的房間娃娃展示牆">
+        <div class="shelf-header">
+          <div>
+            <h2>🏠 我的娃娃展示牆</h2>
+            <p id="shelf-summary" class="shelf-sub">已夾獲 0 隻戰利品 • 總價值 NT$0</p>
+          </div>
+          <div class="shelf-actions">
+            <button id="btn-snapshot" class="mini-btn" type="button" title="儲存戰利品展示牆明信片">📸 拍明信片</button>
+            <button id="btn-full-wall" class="mini-btn primary-mini" type="button">🏆 全圖鑑</button>
+          </div>
+        </div>
+
+        <!-- Illuminated Wood Display Shelves (always visible on main screen!) -->
+        <div id="live-shelf-grid" class="live-shelf-grid"></div>
+
+        <!-- Current Machine Prize Roster Preview -->
+        <div class="roster-card">
+          <div class="roster-head">
+            <h3>🎯 本台精選獎品</h3>
+            <span id="machine-cost-tag" class="cost-tag">每夾 NT$10</span>
+          </div>
+          <p id="machine-desc" class="machine-desc"></p>
+          <div id="machine-roster" class="machine-roster"></div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Celebratory Prize Unboxing Modal (pops immediately when a prize drops into chute!) -->
+  <div id="unbox-modal" class="modal-backdrop" hidden>
+    <div class="modal-card unbox-card" role="dialog" aria-modal="true" aria-labelledby="unbox-title">
+      <div id="unbox-badge" class="unbox-badge">🎉 出洞啦！</div>
+      <button id="unbox-toy-stage" class="unbox-toy-stage" type="button" title="點我捏一捏！">
+        <span id="unbox-emoji" class="unbox-emoji">🐻</span>
+        <span class="poke-hint">👆 點娃娃捏一下聽叫聲！</span>
+      </button>
+      <h2 id="unbox-title">台灣黑熊布偶</h2>
+      <div class="unbox-tags">
+        <span id="unbox-rarity" class="rarity-pill">SR 稀有</span>
+        <span id="unbox-value" class="value-pill">收藏價 NT$45</span>
+      </div>
+      <p id="unbox-quote" class="unbox-quote"></p>
+      <div class="unbox-actions">
+        <button id="btn-set-topper" class="modal-btn gold-btn" type="button">⭐ 設為機台看板幸運物</button>
+        <button id="btn-close-unbox" class="modal-btn primary-btn" type="button">🏠 放上展示牆繼續夾！</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full Room Display Wall & 24-Prize Dex Modal -->
+  <div id="wall-modal" class="modal-backdrop" hidden>
+    <div class="modal-card wall-modal-card" role="dialog" aria-modal="true" aria-labelledby="wall-modal-title">
+      <div class="modal-head">
+        <div>
+          <h2 id="wall-modal-title">🏠 專屬房間娃娃展示牆＆圖鑑</h2>
+          <p id="wall-modal-sub" class="modal-sub">點擊任何已夾娃娃可以捏一捏、設為機台看板，或換成代幣！</p>
+        </div>
+        <button id="btn-close-wall" class="close-x" type="button" aria-label="關閉">✕</button>
+      </div>
+
+      <div class="wall-tabs">
+        <button class="wall-tab active" data-walltab="owned" type="button">🧸 我的戰利品架</button>
+        <button class="wall-tab" data-walltab="dex" type="button">📖 全 24 種圖鑑</button>
+      </div>
+
+      <div id="wall-modal-body" class="wall-modal-body"></div>
+
+      <div class="wall-modal-footer">
+        <button id="btn-modal-snapshot" class="modal-btn gold-btn" type="button">📸 下載展示牆明信片 PNG</button>
+        <button id="btn-wall-done" class="modal-btn primary-btn" type="button">返回機台</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast feedback -->
+  <div id="toast" class="toast" hidden></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
